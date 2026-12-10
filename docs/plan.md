@@ -68,7 +68,7 @@ inkgate/
 
 ### Auth: two independent links
 
-- **Bridge ↔ OpenClaw:** the bridge generates an Ed25519 identity and connects. The owner approves it once on the gateway host. The bridge stores its `deviceToken` with the operator read and write scopes in `bridge/data/` (`0600`) and reconnects on its own. Backend mode with the shared token on loopback is a fallback for the Mac only.
+- **Bridge ↔ OpenClaw:** the bridge generates an Ed25519 identity and connects. The owner approves it once on the gateway host. The bridge stores its `deviceToken` with the operator read and write scopes in `bridge/data/` (`0600`) and reconnects on its own. (The backend-mode fallback with the shared token was dropped in the stage 1 BRD: it yields no device token.)
 - **Reader ↔ bridge:**
   1. `POST /v1/pair/start {deviceName}` returns `{requestId, code, pollSecret}`. The reader shows the code.
   2. On the bridge host, `inkgate devices approve <code>` approves it. Approval happens through the CLI only, never through the API.
@@ -101,8 +101,8 @@ All endpoints need the bearer token except `/v1/pair/*` and `/healthz`.
 | # | Title | Scope |
 |---|---|---|
 | 0 | Repository and process | git, license, READMEs, gitignore, /sdlc roles and runners, AGENTS.md, plan, ledger, `scripts/check.sh` |
-| 1 | Bridge: OpenClaw adapter | bridge skeleton (TS, check script), `Backend` interface, OpenClaw adapter over `@openclaw/gateway-client`: identity and pairing with the gateway, `listSessions`, `history`, `message`, `send`; fake-gateway tests; manual live check |
-| 2 | Bridge: render, API, reader pairing | markdown → blocks, HTTP API v1, reader pairing and device store, `inkgate devices` CLI, config file and templates |
+| 1 | Bridge: OpenClaw adapter | bridge skeleton (TS, check script), config file, `Backend` interface, OpenClaw adapter over `@openclaw/gateway-client`: identity and pairing with the gateway, `listSessions`, `history`, `message`, `send`; fake-gateway tests; manual live check |
+| 2 | Bridge: render, API, reader pairing | markdown → blocks, HTTP API v1, reader pairing and device store, `inkgate devices` CLI, templates |
 | 3 | Device toolchain spike | Rust workspace, cross build for armv7 gnueabi 2.23 (Nix/devenv or Docker), hello-world on the InkPad 4 and in the emulator; fallback from slint to inkview-eg if needed |
 | 4 | Device core | `inkgate-core`: API client against a mock server, models, profiles, pagination and layout |
 | 5 | Device UI | Profiles → Pairing → Sessions → Reader → Templates; emulator screenshots; manual check on the InkPad 4 |
