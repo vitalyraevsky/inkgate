@@ -1,0 +1,32 @@
+# --- Node (bridge) ---
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+npm-debug.log*
+
+# --- Rust (device) ---
+target/
+
+# --- Bridge state & secrets (gateway device identity, device tokens) ---
+bridge/data/
+.env
+.env.*
+!.env.example
+
+# --- Build artifacts ---
+*.app
+target/emu/
+
+# --- Nix / devenv / direnv ---
+.devenv/
+.devenv.flake.nix
+.direnv/
+result
+
+# --- macOS / IDE ---
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
