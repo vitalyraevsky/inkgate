@@ -30,3 +30,6 @@ result
 .vscode/*
 !.vscode/extensions.json
 !.vscode/settings.json
+
+# --- SDLC role session logs ---
+sdlc/runs/
